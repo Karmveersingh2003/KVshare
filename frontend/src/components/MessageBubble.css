@@ -1,0 +1,186 @@
+.mb {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.mb--self { align-self: flex-end; align-items: flex-end; }
+.mb--other { align-self: flex-start; align-items: flex-start; }
+
+.mb--selectable { cursor: pointer; }
+.mb--selected .mb__bubble { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mb__name {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  padding-left: 4px;
+}
+
+.mb__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.mb--self .mb__row { flex-direction: row-reverse; }
+
+.mb__bubble {
+  padding: 10px 14px;
+  border-radius: 18px;
+  position: relative;
+  word-break: break-word;
+}
+
+.mb--self .mb__bubble {
+  background: var(--bubble-sent);
+  border-bottom-right-radius: 4px;
+}
+
+.mb--other .mb__bubble {
+  background: var(--bubble-recv);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+/* Deleted message */
+.mb--deleted { opacity: 0.7; }
+.mb__bubble--deleted {
+  background: var(--bg-glass) !important;
+  border: 1px dashed var(--border) !important;
+}
+.mb__deleted-text {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  display: block;
+}
+
+.mb--other .mb__text { color: var(--text-primary); }
+.mb--self .mb__text { color: #fff; }
+.mb--self .mb__time { color: rgba(255,255,255,0.5); }
+.mb--other .mb__time { color: var(--text-muted); }
+
+.mb__text { font-size: 14px; line-height: 1.5; }
+
+.mb__time {
+  font-size: 10px;
+  display: block;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* 3-dot menu */
+.mb__menu-wrap { position: relative; flex-shrink: 0; }
+
+.mb__menu-btn {
+  background: none;
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.mb:hover .mb__menu-btn { opacity: 1; }
+.mb__menu-btn:hover { color: var(--text-primary); background: var(--bg-glass); }
+
+.mb__menu {
+  position: absolute;
+  bottom: 28px;
+  right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  min-width: 140px;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.mb--self .mb__menu { right: 0; }
+.mb--other .mb__menu { left: 0; right: auto; }
+
+.mb__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  border-radius: 0;
+}
+
+.mb__menu-item:hover { background: var(--bg-glass); }
+.mb__menu-item--danger { color: var(--red); }
+.mb__menu-item--danger:hover { background: rgba(239,68,68,0.08); }
+
+/* Batch select checkbox */
+.mb__checkbox {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Images & video */
+.mb__img-wrap {
+  position: relative;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 280px;
+}
+
+.mb__img { width: 100%; display: block; border-radius: 12px; }
+
+.mb__img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: #fff;
+  font-size: 20px;
+}
+
+.mb__img-wrap:hover .mb__img-overlay { opacity: 1; }
+.mb__video { max-width: 280px; border-radius: 12px; width: 100%; }
+
+/* File card */
+.mb__file { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.mb__file-icon { font-size: 28px; }
+.mb__file-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mb__file-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb__file-size { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+.mb--other .mb__file-size { color: var(--text-muted); }
+
+.mb__download {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 8px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.mb__download:hover { background: rgba(255,255,255,0.2); }
+.mb--other .mb__download { background: var(--bg-glass); color: var(--text-primary); border: 1px solid var(--border); }
+.mb--other .mb__download:hover { background: var(--border); }
+
+@media (max-width: 480px) { .mb { max-width: 85%; } }
